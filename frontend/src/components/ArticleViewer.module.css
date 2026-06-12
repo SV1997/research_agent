@@ -1,0 +1,195 @@
+.container {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  margin-bottom: var(--sp-6);
+  background: var(--surface-1);
+}
+
+/* ── Toolbar ── */
+.toolbar {
+  padding: var(--sp-3) var(--sp-5);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.statusPill {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+.statusPill.draft {
+  background: var(--accent-dim);
+  color: var(--accent-light);
+  border: 1px solid rgba(59,130,246,0.25);
+}
+.statusPill.final {
+  background: var(--success-dim);
+  color: var(--success);
+  border: 1px solid rgba(16,185,129,0.3);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.actions {
+  margin-left: auto;
+  display: flex;
+  gap: var(--sp-2);
+}
+
+.btn {
+  background: var(--surface-3);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all var(--t-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+}
+.btn:hover {
+  background: var(--surface-4);
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.btn.copied {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+/* ── Article prose ── */
+.prose {
+  padding: var(--sp-8) 48px;
+  line-height: 1.85;
+  background: var(--surface-1);
+  max-width: 800px;
+}
+
+.prose :global(h1) {
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin-bottom: var(--sp-4);
+  line-height: 1.25;
+}
+.prose :global(h2) {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--accent-light);
+  margin-top: var(--sp-8);
+  margin-bottom: var(--sp-3);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--border-subtle);
+  letter-spacing: -0.01em;
+}
+.prose :global(h3) {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c4b5fd;
+  margin-top: var(--sp-5);
+  margin-bottom: var(--sp-2);
+}
+.prose :global(p) {
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-4);
+  font-size: 0.94rem;
+}
+.prose :global(ul),
+.prose :global(ol) {
+  padding-left: 1.4em;
+  margin-bottom: var(--sp-4);
+}
+.prose :global(li) {
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-1);
+  font-size: 0.94rem;
+}
+.prose :global(strong) {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.prose :global(em) {
+  color: #c4b5fd;
+}
+.prose :global(code) {
+  background: var(--surface-3);
+  border: 1px solid var(--border-default);
+  padding: 2px 6px;
+  border-radius: var(--r-sm);
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  color: #c4b5fd;
+}
+.prose :global(pre) {
+  background: var(--surface-3);
+  border: 1px solid var(--border-default);
+  border-radius: var(--r-md);
+  padding: var(--sp-4);
+  overflow-x: auto;
+  margin-bottom: var(--sp-4);
+}
+.prose :global(pre code) {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+}
+.prose :global(blockquote) {
+  border-left: 3px solid var(--accent);
+  padding-left: var(--sp-4);
+  margin: var(--sp-4) 0;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+.prose :global(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--sp-4);
+  font-size: 0.88rem;
+}
+.prose :global(th) {
+  text-align: left;
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--surface-3);
+  color: var(--text-primary);
+  font-weight: 600;
+  border: 1px solid var(--border-default);
+}
+.prose :global(td) {
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+.prose :global(tr:nth-child(even) td) {
+  background: var(--surface-2);
+}
+.prose :global(a) {
+  color: var(--accent-light);
+  text-decoration: underline;
+  text-decoration-color: rgba(96,165,250,0.4);
+}
+.prose :global(hr) {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--sp-6) 0;
+}
+
+@media (max-width: 700px) {
+  .prose { padding: var(--sp-5) var(--sp-5); }
+}

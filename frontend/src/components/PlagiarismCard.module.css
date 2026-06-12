@@ -1,0 +1,99 @@
+.card {
+  border-radius: var(--r-xl);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  background: var(--surface-1);
+}
+
+.cardHead {
+  padding: var(--sp-4) var(--sp-5);
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.ring {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+.ring circle {
+  transition: stroke-dashoffset 1s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+.meta { flex: 1 }
+.meta h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+.meta p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--sp-2);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.body {
+  padding: var(--sp-4) var(--sp-5);
+}
+
+.subLabel {
+  font-size: 0.67rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-bottom: var(--sp-3);
+}
+
+.flaggedList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.flaggedItem {
+  padding: var(--sp-3);
+  border-radius: var(--r-md);
+  background: var(--danger-dim);
+  border-left: 3px solid var(--danger);
+}
+
+.flaggedSentence {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  font-style: italic;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.flaggedMeta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.empty {
+  font-size: 0.82rem;
+  color: var(--success);
+  padding: var(--sp-3) 0;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+}

@@ -1,0 +1,103 @@
+.pipeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+  padding: var(--sp-3) var(--sp-3);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+  transition: border-color var(--t-base), background var(--t-base);
+  position: relative;
+}
+
+.step.active {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+.step.done {
+  border-color: rgba(16,185,129,0.35);
+  background: var(--success-dim);
+}
+.step.skipped {
+  opacity: 0.4;
+}
+.step.error {
+  border-color: rgba(239,68,68,0.35);
+  background: var(--danger-dim);
+}
+
+/* Connector line between steps */
+.step + .step::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 1px;
+  height: 8px;
+  background: var(--border-subtle);
+}
+
+.iconWrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--surface-4);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  transition: background var(--t-base);
+}
+
+.step.active .iconWrap {
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+.step.done .iconWrap {
+  background: var(--success);
+  color: #fff;
+}
+.step.error .iconWrap {
+  background: var(--danger);
+  color: #fff;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 6px transparent; }
+}
+
+.content { flex: 1; min-width: 0; }
+
+.label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color var(--t-base);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.step.active .label  { color: var(--text-primary); }
+.step.done .label    { color: var(--success); }
+.step.error .label   { color: var(--danger); }
+.step.skipped .label { font-style: italic; }
+
+.spinner {
+  width: 13px; height: 13px;
+  border: 2px solid rgba(255,255,255,0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
