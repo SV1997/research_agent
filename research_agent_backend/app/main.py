@@ -21,6 +21,7 @@ app = FastAPI(
 
 frontend_url = os.getenv("FRONTEND_URL")
 vercel_url = os.getenv("VERCEL_URL")
+print(vercel_url,"24")
 allowed_origins = [
     "http://localhost:5174",
     "http://127.0.0.1:5174",
@@ -31,6 +32,7 @@ if frontend_url:
 elif vercel_url:
     allowed_origins.append(f"https://{vercel_url}".rstrip("/"))
 
+print(allowed_origins)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins,
