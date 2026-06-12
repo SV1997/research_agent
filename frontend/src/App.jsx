@@ -1,4 +1,5 @@
 import s from './App.module.css'
+import { useEffect } from 'react'
 import { useResearchAgent } from './hooks/useResearchAgent'
 
 import AppHeader       from './components/AppHeader'
@@ -9,9 +10,10 @@ import QueryChips      from './components/QueryChips'
 import StatsBar        from './components/StatsBar'
 import PlagiarismPanel from './components/PlagiarismPanel'
 import ArticleViewer   from './components/ArticleViewer'
+import SavedRunInfo    from './components/SavedRunInfo'
 
 export default function App() {
-  const { state, run, reset } = useResearchAgent()
+  const { state, run, reset, refreshSaved, loadSavedRun, deleteSavedRun } = useResearchAgent()
 
   const {
     isRunning,
@@ -22,8 +24,16 @@ export default function App() {
     plagReport,
     refinedReport,
     final,
+    savedRuns,
+    selectedRun,
     error,
+    savedError,
+    isLoadingSaved,
   } = state
+
+  useEffect(() => {
+    refreshSaved()
+  }, [refreshSaved])
 
   const articleContent = final?.content || draft
   const hasOutput      = !!(articleContent || error || queries.length)
@@ -38,9 +48,18 @@ export default function App() {
           isRunning={isRunning}
           steps={steps}
           sources={sources}
+          savedRuns={savedRuns}
+          selectedRunId={selectedRun?.id}
+          isLoadingSaved={isLoadingSaved}
+          savedError={savedError}
+          onRefreshSaved={refreshSaved}
+          onSelectSaved={loadSavedRun}
+          onDeleteSaved={deleteSavedRun}
         />
 
         <main className={s.main}>
+          <SavedRunInfo run={selectedRun} />
+
           {/* Error */}
           <ErrorBanner
             message={error}

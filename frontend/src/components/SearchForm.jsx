@@ -2,12 +2,13 @@ import { useState } from 'react'
 import s from './SearchForm.module.css'
 
 export default function SearchForm({ onRun, isRunning }) {
+  const [editorName, setEditorName] = useState('')
   const [topic, setTopic] = useState('')
 
-  const canRun = topic.trim() && !isRunning
+  const canRun = editorName.trim() && topic.trim() && !isRunning
 
   const handleRun = () => {
-    if (canRun) onRun({ topic })
+    if (canRun) onRun({ editorName, topic })
   }
 
   const handleKeyDown = (e) => {
@@ -16,6 +17,18 @@ export default function SearchForm({ onRun, isRunning }) {
 
   return (
     <div className={s.form}>
+      <div>
+        <div className={s.sectionLabel}>Editor Name</div>
+        <input
+          className={s.textInput}
+          placeholder="e.g. Aisha Sharma"
+          value={editorName}
+          onChange={(e) => setEditorName(e.target.value)}
+          disabled={isRunning}
+          maxLength={120}
+        />
+      </div>
+
       {/* Topic */}
       <div>
         <div className={s.sectionLabel}>Research Topic</div>

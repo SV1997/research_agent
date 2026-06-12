@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-py"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model ResearchRun {
+  id               String   @id @default(cuid())
+  topic            String
+  editorName       String   @default("Unknown editor")
+  status           String   @default("running")
+  targetSimilarity Float?
+  maxRounds        Int?
+  queries          Json?
+  sources          Json?
+  draft            String?
+  finalContent     String?
+  wordCount        Int?
+  docxPath         String?
+  plagiarismReport Json?
+  refinedReport    Json?
+  error            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}

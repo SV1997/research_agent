@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "prisma": {
+    "schema": "prisma_schema/schema.prisma"
+  }
+}

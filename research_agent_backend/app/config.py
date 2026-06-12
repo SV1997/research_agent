@@ -5,6 +5,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     groq_api_key: str
     tavily_api_key: str
+    database_url: str | None = None
     groq_model: str = "llama-3.3-70b-versatile"
     groq_max_output_tokens: int = 1600
     llm_max_prompt_chars: int = 24000

@@ -27,6 +27,8 @@ Add your keys in `.env`:
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 TAVILY_API_KEY=your_tavily_api_key_here
+DATABASE_URL=postgresql://user:password@host:5432/database
+FRONTEND_URL=https://your-frontend.vercel.app
 GROQ_MODEL=llama-3.3-70b-versatile
 GROQ_MAX_OUTPUT_TOKENS=1600
 LLM_MAX_PROMPT_CHARS=24000
@@ -34,6 +36,24 @@ SOURCE_MAX_CHARS=900
 MAX_SOURCES_FOR_LLM=10
 TARGET_SIMILARITY=15
 MAX_REFINEMENT_ROUNDS=2
+```
+
+## Database
+
+This backend uses Prisma with PostgreSQL to store research runs.
+
+```bash
+prisma generate
+prisma db push
+```
+
+On Render, add a PostgreSQL database and set `DATABASE_URL` from its external connection string.
+
+Recommended Render commands:
+
+```bash
+pip install -r requirements.txt && prisma generate && prisma db push
+uvicorn app.main:app --host 0.0.0.0 --port $PORT
 ```
 
 ## Run
@@ -70,6 +90,13 @@ The response is `text/event-stream` and emits these events:
 - `refined_plagiarism`
 - `final`
 - `error`
+
+Saved research runs can be read with:
+
+```http
+GET /api/v1/research-runs
+GET /api/v1/research-runs/{research_id}
+```
 
 ## Download generated Word file
 

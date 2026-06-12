@@ -2,6 +2,7 @@ from pydantic import BaseModel, Field
 
 
 class ResearchRequest(BaseModel):
+    editor_name: str = Field(..., min_length=2, max_length=120)
     topic: str = Field(..., min_length=3, max_length=400)
     target_similarity: float | None = Field(default=None, ge=0, le=100)
     max_rounds: int | None = Field(default=None, ge=1, le=5)
